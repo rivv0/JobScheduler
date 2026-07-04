@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: codity_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: codity
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: codity_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: codity_api
+    restart: always
+    ports:
+      - "5001:5001"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: codity
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: codity_console_key_54321
+      JWT_REFRESH_SECRET: codity_console_refresh_key_54321
+      PORT: 5001
+    depends_on:
+      - postgres
+      - redis
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    container_name: codity_worker
+    restart: always
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: codity
+      REDIS_URL: redis://redis:6379
+      API_URL: http://api:5001
+      POLL_INTERVAL_MS: 1000
+      HEARTBEAT_INTERVAL_MS: 5000
+      WORKER_CONCURRENCY: 10
+    depends_on:
+      - api
+      - postgres
+      - redis
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: scheduler/Dockerfile
+    container_name: codity_scheduler
+    restart: always
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: codity
+      REDIS_URL: redis://redis:6379
+      SCHEDULER_POLL_INTERVAL_MS: 2000
+    depends_on:
+      - api
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: codity_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

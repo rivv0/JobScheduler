@@ -1,0 +1,20 @@
+{
+  "name": "scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/scheduler.js",
+  "scripts": {
+    "dev": "tsx watch src/scheduler.ts",
+    "build": "tsc",
+    "start": "node dist/scheduler.js"
+  },
+  "dependencies": {
+    "shared": "file:../shared",
+    "dotenv": "^16.4.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.1"
+  }
+}

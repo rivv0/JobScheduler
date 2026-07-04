@@ -1,0 +1,25 @@
+{
+  "name": "codity-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Distributed job queue system built with Postgres and Redis",
+  "workspaces": [
+    "shared",
+    "api",
+    "worker",
+    "scheduler",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w api",
+    "dev:worker": "npm run dev -w worker",
+    "dev:scheduler": "npm run dev -w scheduler",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:scheduler\" \"npm:dev:frontend\"",
+    "build:all": "npm run build --workspaces --if-present",
+    "test:concurrency": "npm run test:concurrency -w shared"
+  }
+}
