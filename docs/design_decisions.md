@@ -6,7 +6,7 @@ This document outlines the technical decisions, transaction boundaries, and corr
 
 ## 1. PostgreSQL-as-a-Queue (vs. Kafka, RabbitMQ, or SQS)
 
-We implemented the job queue directly in PostgreSQL to leverage transactional consistency, minimize infrastructure footprint, and support relational query audits.
+I implemented the job queue directly in PostgreSQL to leverage transactional consistency, minimize infrastructure footprint, and support relational query audits.
 
 * **Transactional Consistency (Transactional Outbox Pattern)**: Enqueuing jobs inside the same database transaction that updates business state guarantees atomic operations. If a business transaction rolls back, the job is never created, avoiding out-of-sync message brokers.
 * **Minimal Infrastructure Footprint**: Operating the queue in Postgres removes the overhead of managing separate message brokers like SQS or Kafka in early to mid-stage environments.
