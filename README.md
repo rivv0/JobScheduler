@@ -1,25 +1,24 @@
-# Codity: Distributed DB-Backed Job Queue System
+# Distributed DB-Backed Job Queue System
 
-Codity is a production-ready, distributed, database-backed job queue system built on Node.js, TypeScript, PostgreSQL, and Redis. It enforces transactional safety, at-least-once delivery, retry strategies with backoff jitter, worker failure recovery (reaping), dead-letter auditing, cron scheduling, and a real-time dashboard.
+this is a production-ready, distributed, database-backed job queue system built on Node.js, TypeScript, PostgreSQL, and Redis. It enforces transactional safety, at-least-once delivery, retry strategies with backoff jitter, worker failure recovery (reaping), dead-letter auditing, cron scheduling, and a real-time dashboard.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-The system is fully containerized. You can boot the entire stack (PostgreSQL database, Redis, API server, background workers, cron schedulers, and the React dashboard) with a single command:
+The system is fully containerized. Use command 
 
 ```bash
 docker compose up --build
 ```
 
 * **Web Dashboard**: Open [http://localhost:5173](http://localhost:5173) in your browser.
-* **REST API Port**: Hosted on [http://localhost:5001](http://localhost:5001).
 
 ---
 
-## 🧪 Database Correctness & Verification Tests
+## Verification Tests
 
-To verify that the database-backed queue avoids race conditions, respects concurrency constraints, and calculates retries correctly, run our automated verification suites:
+To verify that the database-backed queue avoids race conditions, respects concurrency constraints, and calculates retries correctly, run some automated verification suites:
 
 ### 1. Compile Everything:
 ```bash
